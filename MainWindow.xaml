@@ -1,0 +1,119 @@
+﻿<Window x:Class="HorseRaceWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Horse Race Simulator"
+        Height="600"
+        Width="1000">
+
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="350"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Canvas Grid.Row="0"
+                Height="330">
+
+            <Canvas.Background>
+                <ImageBrush ImageSource="Images/Background/Track.png"
+                    Stretch="Fill"/>
+            </Canvas.Background>
+
+            <Line X1="850"
+                  Y1="0"
+                  X2="850"
+                  Y2="330"
+                  Stroke="Red"
+                  StrokeThickness="4"/>
+
+            <ItemsControl ItemsSource="{Binding Horses}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="Images/Horses/WithOutBorder_0000.png"
+                                    Width="70"
+                                    Height="50"/>
+
+                            <TextBlock Text="{Binding Name}"
+                                        Margin="5,0,0,0"
+                                        VerticalAlignment="Center"
+                                        FontWeight="Bold"
+                                        Foreground="White"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+<ItemsControl.ItemContainerStyle>
+    <Style TargetType="ContentPresenter">
+        <Setter Property="Canvas.Left"
+                Value="{Binding Position}"/>
+
+        <Style.Triggers>
+
+            <DataTrigger Binding="{Binding Lane}" Value="0">
+                <Setter Property="Canvas.Top" Value="20"/>
+            </DataTrigger>
+
+            <DataTrigger Binding="{Binding Lane}" Value="1">
+                <Setter Property="Canvas.Top" Value="80"/>
+            </DataTrigger>
+
+            <DataTrigger Binding="{Binding Lane}" Value="2">
+                <Setter Property="Canvas.Top" Value="140"/>
+            </DataTrigger>
+
+            <DataTrigger Binding="{Binding Lane}" Value="3">
+                <Setter Property="Canvas.Top" Value="200"/>
+            </DataTrigger>
+
+            <DataTrigger Binding="{Binding Lane}" Value="4">
+                <Setter Property="Canvas.Top" Value="260"/>
+            </DataTrigger>
+
+        </Style.Triggers>
+
+    </Style>
+</ItemsControl.ItemContainerStyle>
+            </ItemsControl>
+        </Canvas>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0,10,0,10">
+
+            <Button Content="Старт"
+                    Width="120"
+                    Height="35"
+                    Command="{Binding StartRaceCommand}"/>
+
+        </StackPanel>
+
+        <DataGrid Grid.Row="2"
+                  ItemsSource="{Binding Horses}"
+                  AutoGenerateColumns="False">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Позиція"
+                                    Binding="{Binding Position}"/>
+
+                <DataGridTextColumn Header="Ім'я"
+                                    Binding="{Binding Name}"/>
+
+                <DataGridTextColumn Header="Час"
+                                    Binding="{Binding RaceTime}"/>
+
+                <DataGridCheckBoxColumn Header="Фініш"
+                                        Binding="{Binding IsFinished}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </Grid>
+</Window>
